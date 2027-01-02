@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.17
 
 # Build stage for frontend
-FROM node:22-alpine AS frontend-builder
+FROM node:24-alpine AS frontend-builder
 
 WORKDIR /app/web
 
@@ -9,14 +9,14 @@ WORKDIR /app/web
 COPY web/package.json web/pnpm-lock.yaml* web/pnpm-workspace.yaml ./
 
 # Install pnpm and dependencies
-RUN npm install -g pnpm@11.5.1 && pnpm install --frozen-lockfile
+RUN npm install -g pnpm@11.29.1 && pnpm install --frozen-lockfile
 
 # Copy source files and build
 COPY web/ .
 RUN pnpm run build
 
 # Build stage for backend
-FROM golang:1.24.5-alpine AS backend-builder
+FROM golang:1.27-alpine AS backend-builder
 
 WORKDIR /app
 

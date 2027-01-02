@@ -5,3 +5,6 @@
 allowBuilds:
   esbuild: true
   "@tailwindcss/oxide": true
+
+# Supply chain: never resolve a version public for less than a week (minutes).
+minimumReleaseAge: 10080
